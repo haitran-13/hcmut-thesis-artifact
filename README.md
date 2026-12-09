@@ -112,7 +112,7 @@ bash scripts/reproduce.sh            # PY=/usr/bin/python3 bash scripts/reproduc
 
 The script does the following:
 - unpacks `data/` into `results/`;
-- runs every scorer and analysis script listed in the phase table, except the three that need the raw backup (see below);
+- runs every scorer and analysis script listed in the phase table, except the three that need the raw data (see below);
 - compares each output with the committed file, field by field;
 - runs the offline tests: scorer selftests, `test_pw.py` (controller logic on a fake Webots) and the `abl_core` selftest.
 
@@ -132,20 +132,19 @@ One selftest case is known to fail with the pinned SciPy 1.15.3: `no_pairs_and_z
 
 #### Paths
 
-The logs keep the absolute paths of the machine where the runs were made. The camera controller prints the model files it loads, the robot controller prints `[Cam45-PW] policy ok <checkpoint>`, and `manifest.tsv` names the cell folder. The logs are shipped unchanged, so they match the raw backup byte for byte.
+The logs keep the absolute paths of the machine where the runs were made. The camera controller prints the model files it loads, the robot controller prints `[Cam45-PW] policy ok <checkpoint>`, and `manifest.tsv` names the cell folder. The logs are shipped unchanged, so they match the raw data byte for byte.
 
 One scorer check reads these paths: every `policy ok` line must name `results/train/sac_s<k>.pt`. The check accepts that file under the repository root (`P`) or under the recording folder `RECORDED_ROOT`. Both are defined at the top of `scripts/score_f.py`, and the other scorers import them from there. Override `RECORDED_ROOT` with the environment variable `PW_RECORDED_ROOT`. A new Webots run from this repository records paths under `P`, so it needs no setting.
 
-#### Scripts that need the raw backup
+#### Scripts that need the raw data
 
-The raw results (9.2 GB with embeddings and images) are kept in the private Hugging Face dataset `Hunter1331/thesis-c4-results`. Access is given on request. Unpack each file with `tar -xf <file>` from the root of the original project, then copy the folders you need under `results/` of this repository.
+The raw results (9.3 GB with embeddings and images) are in the public Hugging Face dataset [Hunter1331/hcmut-thesis-artifact](https://huggingface.co/datasets/Hunter1331/hcmut-thesis-artifact). Check the files with `sha256sum -c SHA256SUMS.txt`. Each `results_<phase>.tar` unpacks to `results/<phase>/`, so unpack it with `tar -xf <file>` from the root of this repository.
 
 | Data | Hugging Face file |
 |---|---|
-| `train`, `dev`, `test_b`, `test_a`, `f0`–`f2` | `2026-12-01/pw_results.tar.part*` (join with `cat`) |
-| `abl` | `2026-12-02/pw_abl.tar` |
-| `abl2`, `abl3`, `test_c`, `img` (C1, C2) | `2026-12-09/pw_rest.tar` |
-| RSSM training set (198 nominal episodes) | `2026-12-09/rssm_c4_train.tar` |
+| one phase (`f0`–`f2`, `train`, `dev`, `test_a`, `test_b`, `test_c`, `abl`, `abl2`, `abl3`, `img`) | `results_<phase>.tar` |
+| RSSM training set (198 nominal episodes) | `rssm_c4_train.tar` |
+| Crop study runs (embeddings, joints, phases, snapshots) | `crop_study_20261026.tar` |
 
 Three scripts need these data:
 - `calib_abl.py` and `calib_abl2.py` need the full embeddings of `results/dev/c`.
@@ -175,8 +174,8 @@ Runners write to `results/<phase>/`. Unpack `data/` only when you want to rescor
   hf download onnx-community/dinov2-small onnx/model.onnx --revision 8b1f705a3a7f6f062f6bdd21986c1583d3ef105d --local-dir src
   python3 training/encoder/export_dinov2_onnx.py --source src/onnx/model.onnx --output dinov2_small_fixed_cls140.onnx --resolution 140
   ```
-- **Crop C4.** `training/crop_study/` holds the crop study (`crop_study.py`, its JSON and its figures). This study chose the box `109,80,549,520`. It read the full 640 x 640 camera frames of 3 episodes for each of 7 scenarios (7.2 GB). Those frames were deleted after the figures were made, so the study can be read but not rerun from data.
-- **Module 2 (RSSM).** Unpack `data/rssm_train_nominal.tar.zst` (joints and phases of 198 nominal episodes; `manifest.tsv` names the source run). Take the embeddings from `2026-12-09/rssm_c4_train.tar`, then run:
+- **Crop C4.** `training/crop_study/` holds the crop study (`crop_study.py`, its JSON and its figures). This study chose the box `109,80,549,520`. It read the full 640 x 640 camera frames of 3 episodes for each of 7 scenarios (7.2 GB). Those frames were deleted after the figures were made, so the study can be read but not rerun from data. The per-run embeddings, joints, phases and snapshots remain, in `crop_study_20261026.tar` of the Hugging Face dataset.
+- **Module 2 (RSSM).** Unpack `data/rssm_train_nominal.tar.zst` (joints and phases of 198 nominal episodes; `manifest.tsv` names the source run). Take the embeddings from `rssm_c4_train.tar` of the Hugging Face dataset, then run:
   `python3 rssm/phase2_2_pipeline.py --phase-train <phase_train> --epochs 50 --lr 3e-4 --kl-beta-max 1.0 --free-bits 0.5 --seed 42 --checkpoint <out>.pt --report <out>.json`.
   The original training report is `training/rssm/rssm_c4_report.json`.
   A rerun on the recording machine (CPU, about 105 minutes) gave the same losses to four decimals for epochs 1–20 and the same final losses (epoch 50: reconstruction 0.0903, KL 0.5011 against 0.5010). It does not give the same weights: floating-point differences grow after epoch 20, and one tensor differs by up to 13 % (relative norm). On 10 episodes of each condition of block B (no-intervention branch), the per-step TRANSIT KL of the rerun model has a Pearson correlation of 0.915 with the shipped model on nominal episodes and at least 0.997 on the five faults, with medians within about 2 %. The results in the thesis use the shipped checkpoint.
@@ -203,6 +202,6 @@ This repository is a copy of the experiment folder. The changes are listed here.
 - Not included:
   - smoke runs and the unscored first attempt of F0/F1;
   - per-run Markdown reports;
-  - embeddings and images (in the Hugging Face backup);
+  - embeddings and images (in the Hugging Face dataset);
   - the preregistration document itself, which is internal and written in Vietnamese. Its content is summarised in the protocol codes above;
   - the earlier development stage that fixed the ANFIS target constants (`K = 10`, `X = 0.124703`) and the C4 crop on dev seeds 14 and 15. That stage belongs to a separate repository; this artifact ships its outcome, the checkpoint `models/anfis/dev/anfis_kx_k10_x0.124703.pt`, which a rerun of `training/anfis/` reproduces exactly.
