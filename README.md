@@ -138,7 +138,7 @@ One scorer check reads these paths: every `policy ok` line must name `results/tr
 
 #### Scripts that need the raw data
 
-The raw results (9.3 GB with embeddings and images) are in the public Hugging Face dataset [Hunter1331/hcmut-thesis-artifact](https://huggingface.co/datasets/Hunter1331/hcmut-thesis-artifact). Check the files with `sha256sum -c SHA256SUMS.txt`. Each `results_<phase>.tar` unpacks to `results/<phase>/`, so unpack it with `tar -xf <file>` from the root of this repository.
+The raw results (9.3 GB with embeddings and images) are in the public Hugging Face dataset [haitran-13/hcmut-thesis-artifact](https://huggingface.co/datasets/haitran-13/hcmut-thesis-artifact). Check the files with `sha256sum -c SHA256SUMS.txt`. Each `results_<phase>.tar` unpacks to `results/<phase>/`, so unpack it with `tar -xf <file>` from the root of this repository.
 
 | Data | Hugging Face file |
 |---|---|
