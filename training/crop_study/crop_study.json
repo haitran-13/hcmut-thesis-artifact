@@ -1,0 +1,398 @@
+{
+ "crops": {
+  "C0 current (112,555,224)": {
+   "box_xyxy": [
+    0,
+    416,
+    224,
+    640
+   ],
+   "size_px": 224,
+   "downscale_to_140": 1.6,
+   "fault_signal_captured": 0.043,
+   "swept_arm_captured": 0.0,
+   "arm_share_of_crop": 0.0,
+   "conveyor_share_of_crop": 0.536
+  },
+  "C1 fault-signal box": {
+   "box_xyxy": [
+    0,
+    49,
+    591,
+    640
+   ],
+   "size_px": 591,
+   "downscale_to_140": 4.22,
+   "fault_signal_captured": 1.0,
+   "swept_arm_captured": 1.0,
+   "arm_share_of_crop": 0.216,
+   "conveyor_share_of_crop": 0.203
+  },
+  "C2 TRANSIT swept box": {
+   "box_xyxy": [
+    74,
+    107,
+    562,
+    595
+   ],
+   "size_px": 488,
+   "downscale_to_140": 3.49,
+   "fault_signal_captured": 0.981,
+   "swept_arm_captured": 1.0,
+   "arm_share_of_crop": 0.317,
+   "conveyor_share_of_crop": 0.154
+  },
+  "C3 full frame": {
+   "box_xyxy": [
+    0,
+    0,
+    640,
+    640
+   ],
+   "size_px": 640,
+   "downscale_to_140": 4.57,
+   "fault_signal_captured": 1.0,
+   "swept_arm_captured": 1.0,
+   "arm_share_of_crop": 0.184,
+   "conveyor_share_of_crop": 0.188
+  },
+  "C4 arm box above conveyor": {
+   "box_xyxy": [
+    109,
+    80,
+    549,
+    520
+   ],
+   "size_px": 440,
+   "downscale_to_140": 3.14,
+   "fault_signal_captured": 0.947,
+   "swept_arm_captured": 0.972,
+   "arm_share_of_crop": 0.378,
+   "conveyor_share_of_crop": 0.0
+  }
+ },
+ "dino": {
+  "C0 current (112,555,224)": {
+   "nominal_max_d": 7e-05,
+   "jerky": {
+    "max_d": 3e-05,
+    "ratio_to_nominal": 0.4,
+    "first_step_above_nominal_max": [
+     null,
+     null,
+     null
+    ]
+   },
+   "pause": {
+    "max_d": 2e-05,
+    "ratio_to_nominal": 0.3,
+    "first_step_above_nominal_max": [
+     null,
+     null,
+     null
+    ]
+   },
+   "vibration": {
+    "max_d": 3e-05,
+    "ratio_to_nominal": 0.4,
+    "first_step_above_nominal_max": [
+     null,
+     null,
+     null
+    ]
+   },
+   "speed": {
+    "max_d": 2e-05,
+    "ratio_to_nominal": 0.2,
+    "first_step_above_nominal_max": [
+     null,
+     null,
+     null
+    ]
+   },
+   "premature": {
+    "max_d": 3e-05,
+    "ratio_to_nominal": 0.4,
+    "first_step_above_nominal_max": [
+     null,
+     null,
+     null
+    ]
+   },
+   "wrong_product": {
+    "max_d": 0.11216,
+    "ratio_to_nominal": 1594.6,
+    "first_step_above_nominal_max": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "C1 fault-signal box": {
+   "nominal_max_d": 0.00157,
+   "jerky": {
+    "max_d": 0.1403,
+    "ratio_to_nominal": 89.6,
+    "first_step_above_nominal_max": [
+     2,
+     6,
+     6
+    ]
+   },
+   "pause": {
+    "max_d": 0.11643,
+    "ratio_to_nominal": 74.3,
+    "first_step_above_nominal_max": [
+     21,
+     21,
+     21
+    ]
+   },
+   "vibration": {
+    "max_d": 0.02911,
+    "ratio_to_nominal": 18.6,
+    "first_step_above_nominal_max": [
+     1,
+     1,
+     1
+    ]
+   },
+   "speed": {
+    "max_d": 0.20069,
+    "ratio_to_nominal": 128.2,
+    "first_step_above_nominal_max": [
+     1,
+     1,
+     1
+    ]
+   },
+   "premature": {
+    "max_d": 0.03677,
+    "ratio_to_nominal": 23.5,
+    "first_step_above_nominal_max": [
+     21,
+     21,
+     21
+    ]
+   },
+   "wrong_product": {
+    "max_d": 0.11539,
+    "ratio_to_nominal": 73.7,
+    "first_step_above_nominal_max": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "C2 TRANSIT swept box": {
+   "nominal_max_d": 0.01936,
+   "jerky": {
+    "max_d": 0.17362,
+    "ratio_to_nominal": 9.0,
+    "first_step_above_nominal_max": [
+     7,
+     7,
+     7
+    ]
+   },
+   "pause": {
+    "max_d": 0.17547,
+    "ratio_to_nominal": 9.1,
+    "first_step_above_nominal_max": [
+     21,
+     22,
+     21
+    ]
+   },
+   "vibration": {
+    "max_d": 0.05687,
+    "ratio_to_nominal": 2.9,
+    "first_step_above_nominal_max": [
+     2,
+     2,
+     2
+    ]
+   },
+   "speed": {
+    "max_d": 0.21487,
+    "ratio_to_nominal": 11.1,
+    "first_step_above_nominal_max": [
+     3,
+     3,
+     3
+    ]
+   },
+   "premature": {
+    "max_d": 0.02817,
+    "ratio_to_nominal": 1.5,
+    "first_step_above_nominal_max": [
+     26,
+     31,
+     31
+    ]
+   },
+   "wrong_product": {
+    "max_d": 0.10441,
+    "ratio_to_nominal": 5.4,
+    "first_step_above_nominal_max": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "C3 full frame": {
+   "nominal_max_d": 0.00393,
+   "jerky": {
+    "max_d": 0.1479,
+    "ratio_to_nominal": 37.6,
+    "first_step_above_nominal_max": [
+     6,
+     6,
+     6
+    ]
+   },
+   "pause": {
+    "max_d": 0.08479,
+    "ratio_to_nominal": 21.6,
+    "first_step_above_nominal_max": [
+     21,
+     21,
+     21
+    ]
+   },
+   "vibration": {
+    "max_d": 0.02263,
+    "ratio_to_nominal": 5.8,
+    "first_step_above_nominal_max": [
+     1,
+     1,
+     1
+    ]
+   },
+   "speed": {
+    "max_d": 0.17615,
+    "ratio_to_nominal": 44.8,
+    "first_step_above_nominal_max": [
+     1,
+     2,
+     2
+    ]
+   },
+   "premature": {
+    "max_d": 0.03044,
+    "ratio_to_nominal": 7.7,
+    "first_step_above_nominal_max": [
+     25,
+     25,
+     25
+    ]
+   },
+   "wrong_product": {
+    "max_d": 0.10156,
+    "ratio_to_nominal": 25.8,
+    "first_step_above_nominal_max": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "C4 arm box above conveyor": {
+   "nominal_max_d": 0.0032,
+   "jerky": {
+    "max_d": 0.22132,
+    "ratio_to_nominal": 69.1,
+    "first_step_above_nominal_max": [
+     6,
+     6,
+     6
+    ]
+   },
+   "pause": {
+    "max_d": 0.19253,
+    "ratio_to_nominal": 60.1,
+    "first_step_above_nominal_max": [
+     21,
+     21,
+     21
+    ]
+   },
+   "vibration": {
+    "max_d": 0.04004,
+    "ratio_to_nominal": 12.5,
+    "first_step_above_nominal_max": [
+     1,
+     1,
+     1
+    ]
+   },
+   "speed": {
+    "max_d": 0.34803,
+    "ratio_to_nominal": 108.7,
+    "first_step_above_nominal_max": [
+     1,
+     1,
+     1
+    ]
+   },
+   "premature": {
+    "max_d": 0.03387,
+    "ratio_to_nominal": 10.6,
+    "first_step_above_nominal_max": [
+     22,
+     22,
+     22
+    ]
+   },
+   "wrong_product": {
+    "max_d": 0.11069,
+    "ratio_to_nominal": 34.6,
+    "first_step_above_nominal_max": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "episodes": {
+  "nominal": {
+   "1": 64,
+   "2": 64,
+   "3": 64
+  },
+  "jerky": {
+   "1": 158,
+   "2": 158,
+   "3": 158
+  },
+  "pause": {
+   "1": 97,
+   "2": 96,
+   "3": 96
+  },
+  "vibration": {
+   "1": 64,
+   "2": 64,
+   "3": 64
+  },
+  "speed": {
+   "1": 300,
+   "2": 300,
+   "3": 300
+  },
+  "premature": {
+   "1": 60,
+   "2": 60,
+   "3": 60
+  },
+  "wrong_product": {
+   "1": 64,
+   "2": 64,
+   "3": 64
+  }
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "source": "results/train/s3 (original), results/img/c1_train_s3 (replay, run_img.sh c1)",
+ "replay": {
+  "episodes": 50,
+  "same_fault_and_parameter_as_original": 50,
+  "same_reached_as_original": 46
+ },
+ "original_first_episodes": {
+  "episodes": 50,
+  "shift_episode": 48,
+  "frame0_dist_median_first40": 3.3,
+  "shift_after_episode": 47,
+  "shift_after_fault": "jerky",
+  "shift_after_episode_reached_goal": 0,
+  "frame0_dist_median_before": 3.3,
+  "frame0_dist_median_after": 12.8,
+  "frame0_dist_min_after": 12.6,
+  "episodes_after": 2
+ },
+ "replay_scene": {
+  "episodes": 50,
+  "shift_episode": 30,
+  "frame0_dist_median_first40": 3.7,
+  "shift_after_episode": 29,
+  "shift_after_fault": "jerky",
+  "shift_after_episode_reached_goal": 0,
+  "frame0_dist_median_before": 3.2,
+  "frame0_dist_median_after": 10.3,
+  "frame0_dist_min_after": 9.8,
+  "episodes_after": 20
+ },
+ "images": {
+  "before": "img/ep0029_f0000.png",
+  "after": "img/ep0030_f0000.png"
+ }
+}

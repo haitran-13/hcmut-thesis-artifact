@@ -1,0 +1,12 @@
+#VRML_SIM R2025a utf8
+
+PROTO TexturedBackground [
+  field SFString texture "factory"
+]
+{
+  Background {
+    skyColor [
+      0.14 0.14 0.16
+    ]
+  }
+}

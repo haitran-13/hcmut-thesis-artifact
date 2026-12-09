@@ -1,0 +1,62 @@
+{
+ "source": "results/train (logs, outcomes, phase_train alpha+emb), results/test_b/on_s*/nominal/phase_train emb",
+ "s1": {
+  "transit_timeout_episodes": 75,
+  "joint_limit_warning_episodes": [
+   267
+  ],
+  "nominal": 126,
+  "opened": 68,
+  "opened_before_step30": 68,
+  "opened_before_step30_with_kl_bypass": 68,
+  "frame0_dist_median_first40": 3.2,
+  "scene_shift_episode": 268,
+  "shift_after_episode": 267,
+  "shift_after_fault": "jerky",
+  "shift_after_episode_transit_timeout": true,
+  "frame0_dist_median_after": 12.8,
+  "opened_before_shift": [
+   1,
+   59
+  ],
+  "opened_after_shift": [
+   67,
+   67
+  ],
+  "test_b_nominal_frame0_dist_median": 3.5
+ },
+ "s2": {
+  "transit_timeout_episodes": 70,
+  "joint_limit_warning_episodes": [],
+  "nominal": 112,
+  "opened": 24,
+  "opened_before_step30": 24,
+  "opened_before_step30_with_kl_bypass": 24,
+  "frame0_dist_median_first40": 3.5,
+  "scene_shift_episode": null,
+  "test_b_nominal_frame0_dist_median": 3.5
+ },
+ "s3": {
+  "transit_timeout_episodes": 78,
+  "joint_limit_warning_episodes": [],
+  "nominal": 120,
+  "opened": 109,
+  "opened_before_step30": 109,
+  "opened_before_step30_with_kl_bypass": 109,
+  "frame0_dist_median_first40": 3.3,
+  "scene_shift_episode": 48,
+  "shift_after_episode": 47,
+  "shift_after_fault": "jerky",
+  "shift_after_episode_transit_timeout": true,
+  "frame0_dist_median_after": 12.7,
+  "opened_before_shift": [
+   0,
+   11
+  ],
+  "opened_after_shift": [
+   109,
+   109
+  ],
+  "test_b_nominal_frame0_dist_median": 3.4
+ }
+}

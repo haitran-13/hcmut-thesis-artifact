@@ -1,0 +1,55 @@
+{
+ "D": 0.012587870084513862,
+ "p99_d": 0.0025175740169027724,
+ "gate": 0.2,
+ "frames": 1286,
+ "d_median": 0.0002083093049155917,
+ "d_max": 0.003440756174390127,
+ "data_sha256": "6803b866857e86dbc7cd419a320cce0a7ac949cc15f0558c7b6a69b916c5d2d2",
+ "q_nom_sha256": "a72aa80c48b73e0c7af6227141ea521adf03b525cf4ddee6e99ebbb279eb0fed",
+ "look_jerr_dev_c": {
+  "nominal": {
+   "mean": 0.036178409806803855,
+   "ge_020": 0.01010886469673406,
+   "ge_090": 0.0,
+   "frames": 1286
+  },
+  "weak": {
+   "mean": 0.9425919281350247,
+   "ge_020": 0.945910290237467,
+   "ge_090": 0.9284300791556728,
+   "frames": 3032
+  },
+  "jerky": {
+   "mean": 0.9760335401791204,
+   "ge_020": 0.9769319492502884,
+   "ge_090": 0.972318339100346,
+   "frames": 4335
+  },
+  "pause": {
+   "mean": 0.8340295198407773,
+   "ge_020": 0.8375833660258926,
+   "ge_090": 0.8093369948999608,
+   "frames": 2549
+  },
+  "vibration": {
+   "mean": 0.9892573039154494,
+   "ge_020": 0.9959026888604353,
+   "ge_090": 0.9777208706786171,
+   "frames": 3905
+  },
+  "speed": {
+   "mean": 0.9971798386848195,
+   "ge_020": 0.9971699683702347,
+   "ge_090": 0.9966705510238055,
+   "frames": 6007
+  }
+ },
+ "source": {
+  "dev": "results/dev/c/nominal, seed 61, ep1-ep20, frames whose phase (bad read: last good phase) is TRANSIT and raw joints pass abl2_core.valid_joints",
+  "data_sha256": "sha256 over ep0001..ep0020 joints.npy then phases.txt bytes, in order",
+  "percentile": "numpy linear",
+  "k": "TRANSIT frame index from 0, q_nom row held at the last (pw_core.nom)",
+  "read_errors": "core fed as the controller (raw joints, Hold phase and joints); direct d on raw joints, k with the core phase rule"
+ }
+}

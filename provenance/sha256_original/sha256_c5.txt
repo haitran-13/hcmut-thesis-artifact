@@ -1,0 +1,5 @@
+4f9cbdc4b6d1c3d05877abb4e92dc95ecd78416a6d2267ba3791635edb238aae  ./scripts/run_c5.sh
+0e7d2a821f47aeb2381f4548a654cea5dbfb1cb1e156bf311b1aa5cc3d876648  ./scripts/score_c5.py
+d74462b1905172bfdb79779bef2607dd18b315df6c62f25ba7d4ae66bbf1ff04  ./scripts/paired.py
+a894c03f86774188c1d550a1c16b1f55012b690b4da8f2f4f7ebea22804a830d  ./scripts/thesis_numbers.py
+838ea114ad38704efc8a101511ef7468a48c94d7b2b99100c8c6d22305bfd161  ./scripts/throughput.py

@@ -1,0 +1,36 @@
+{
+ "jd8_impact": 0.08935817833610388,
+ "impact_threshold": 0.0066,
+ "gate_open_c": {
+  "0.3": 1.0,
+  "0.15": 1.0
+ },
+ "off_stop": {
+  "0.5": 0.0,
+  "0.3": 0.0,
+  "0.15": 0.0
+ },
+ "oracle_minus_off_on_time": {
+  "0.5": 0.0,
+  "0.3": 0.0,
+  "0.15": 0.0
+ },
+ "valid_episodes": {
+  "c_s0.5": 10,
+  "c_s0.3": 10,
+  "c_s0.15": 10,
+  "off_s0.5": 10,
+  "off_s0.3": 10,
+  "off_s0.15": 10,
+  "oracle_s0.5": 10,
+  "oracle_s0.3": 10,
+  "oracle_s0.15": 10
+ },
+ "conditions": {
+  "1_impact": true,
+  "2_gate": true,
+  "3_cases": false,
+  "4_oracle": false
+ },
+ "pass": false
+}

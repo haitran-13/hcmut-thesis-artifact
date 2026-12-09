@@ -1,0 +1,62 @@
+#VRML_SIM R2025a utf8
+
+PROTO RectangleArena [
+  field SFVec2f floorSize 2 2
+  field SFVec2f floorTileSize 2 2
+  field SFNode  floorAppearance PBRAppearance { baseColor 0.95 0.95 0.95 roughness 0.4 metalness 0 }
+  field SFFloat wallHeight 0.001
+  field SFString name "rectangle_arena"
+]
+{
+  Solid {
+    name IS name
+    children [
+      Shape {
+        appearance IS floorAppearance
+        geometry Box {
+          size 2 2 0.02
+        }
+      }
+      Pose {
+        translation 0 1 0.0005
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.8 0.8 0.8 roughness 0.8 }
+            geometry Box { size 2 0.02 0.001 }
+          }
+        ]
+      }
+      Pose {
+        translation 0 -1 0.0005
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.8 0.8 0.8 roughness 0.8 }
+            geometry Box { size 2 0.02 0.001 }
+          }
+        ]
+      }
+      Pose {
+        translation 1 0 0.0005
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.8 0.8 0.8 roughness 0.8 }
+            geometry Box { size 0.02 2 0.001 }
+          }
+        ]
+      }
+      Pose {
+        translation -1 0 0.0005
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.8 0.8 0.8 roughness 0.8 }
+            geometry Box { size 0.02 2 0.001 }
+          }
+        ]
+      }
+    ]
+    boundingObject Box {
+      size 2 2 0.02
+    }
+    locked TRUE
+  }
+}

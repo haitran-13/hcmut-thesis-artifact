@@ -1,0 +1,32 @@
+#VRML_SIM R2025a utf8
+
+PROTO CardboardBox [
+  field SFVec3f translation 0 0 0
+  field SFRotation rotation 0 0 1 0
+  field SFString name "cardboard_box"
+  field SFVec3f size 0.4 0.4 0.3
+  field SFBool locked FALSE
+]
+{
+  Solid {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    children [
+      Shape {
+        appearance PBRAppearance {
+          baseColor 0.63 0.48 0.32
+          roughness 0.75
+          metalness 0
+        }
+        geometry Box {
+          size IS size
+        }
+      }
+    ]
+    boundingObject Box {
+      size IS size
+    }
+    locked IS locked
+  }
+}

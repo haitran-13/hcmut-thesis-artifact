@@ -1,0 +1,30 @@
+{
+ "source": "results/train/sac_s*.log.jsonl (fault, gated, buffer) and s*/phase_train/ep*_alpha.npy",
+ "s1": {
+  "nominal": 126,
+  "gated": 68,
+  "gated_in_warmup": 0,
+  "first_open_step_median": 1.0,
+  "first_open_from_alpha": 68,
+  "gated_ep_lt_300": 6,
+  "nominal_ep_lt_300": 64
+ },
+ "s2": {
+  "nominal": 112,
+  "gated": 24,
+  "gated_in_warmup": 0,
+  "first_open_step_median": 11.0,
+  "first_open_from_alpha": 24,
+  "gated_ep_lt_300": 15,
+  "nominal_ep_lt_300": 59
+ },
+ "s3": {
+  "nominal": 120,
+  "gated": 109,
+  "gated_in_warmup": 0,
+  "first_open_step_median": 2.0,
+  "first_open_from_alpha": 109,
+  "gated_ep_lt_300": 53,
+  "nominal_ep_lt_300": 64
+ }
+}

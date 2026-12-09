@@ -1,0 +1,595 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/ThreadMetalPlate.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/CorrugatedMetal.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/conveyors/protos/ConveyorBelt.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/containers/protos/PlasticCrate.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/drinks/protos/Can.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/solids/protos/SolidBox.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/universal_robots/protos/UR5e.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/devices/robotiq/protos/Robotiq3fGripper.proto"
+
+WorldInfo {
+  info [
+    "Two-conveyor UR5e cell with smart controller: Conveyor A stops for picking, Conveyor B syncs fill cycles."
+  ]
+  title "UR5e Eval — 120-Episode ACIVS 2026"
+  basicTimeStep 8
+  contactProperties [
+    ContactProperties {
+      bounce 0.1
+    }
+  ]
+}
+Viewpoint {
+  orientation 0.23285348270782713 0.05688269828992891 -0.970846854156768 2.6758588046122194
+  position 4.152536258023991 2.52644827296043 2.7026520494110997
+  exposure 1.6
+}
+TexturedBackground {
+  texture "factory"
+}
+Floor {
+  size 11 10
+  appearance ThreadMetalPlate {
+  }
+}
+DEF ROBOT_PEDESTAL SolidBox {
+  translation 0 0 0.2
+  size 0.3 0.3 0.4
+  appearance CorrugatedMetal {
+    textureTransform TextureTransform {
+    }
+  }
+}
+DEF FRONT_CONVEYOR ConveyorBelt {
+  hidden translation_1 8.383680416557127e-10 1.1102230246251565e-15 0.11248234224831968
+  hidden rotation_1 -1.3827193169137542e-11 1 1.7822837058134543e-11 9.394532399305535e-06
+  hidden linearVelocity_1 1.8372556397304624e-07 3.479786907516181e-13 5.9487692723791954e-08
+  hidden angularVelocity_1 -4.319212834138816e-14 -6.736268727068074e-06 3.140784885659153e-13
+  translation 0.8 0.65 0
+  rotation 0 1 0 0
+  name "front_conveyor"
+  size 6.4 0.4 0.15
+  appearance CorrugatedMetal {
+    textureTransform TextureTransform {
+      scale 2 1.2
+    }
+  }
+  borderHeight 0
+  speed -0.5
+  acceleration 0.5
+}
+DEF BACK_CONVEYOR ConveyorBelt {
+  hidden translation_1 -8.52765775870062e-09 0 0.11239797627727308
+  hidden rotation_1 2.445295953706621e-13 0.9999999999999999 6.85907875744859e-14 4.856211353828425e-06
+  hidden linearVelocity_1 -1.5324898316113435e-18 6.7564535822057056e-18 -3.27574402474947e-13
+  hidden angularVelocity_1 2.0592754979000572e-16 3.3093684142886695e-16 -2.074057249462147e-20
+  translation 0 -0.65 0
+  rotation 0 1 0 0
+  name "back_conveyor"
+  size 2 0.4 0.15
+  appearance CorrugatedMetal {
+    textureTransform TextureTransform {
+      scale 2 1.2
+    }
+  }
+  borderHeight 0
+  speed 0
+  acceleration 0.5
+}
+DEF UR5E UR5e {
+  hidden position_0_0 1.5708091619923246
+  hidden rotation_1 0 0 1 1.5708091619923248
+  hidden position_1_0 -1.5707688531165636
+  hidden rotation_2 0 1 0 2.714690585385446e-05
+  hidden position_2_0 1.5708248138475154
+  hidden rotation_3 0 1 0 1.5708248138475154
+  hidden position_3_0 -1.5707927153447618
+  hidden rotation_4 0 1 0 3.284480946158791e-06
+  hidden position_4_0 -1.5707980539778823
+  hidden rotation_5 0 0 -1 1.5707980539778823
+  hidden position_5_0 -9.28649603575492e-08
+  hidden rotation_6 0 -1 0 9.424321830774485e-08
+  hidden position_7_0 -0.15987996304425336
+  hidden position_7_1 -0.17347995835455163
+  hidden position_7_2 0.049500092508895935
+  hidden rotation_8 0.7056952959347002 0.7062566303300547 -0.056530712099461845 3.028561058544303
+  hidden position_8_0 0.049500091714406204
+  hidden rotation_9 0 0 0.9999999999999999 8.940696716308595e-08
+  hidden position_9_0 0.07854001515253736
+  hidden rotation_10 0 0 -0.9999999999999999 0.441459984847458
+  hidden position_10_0 -1.1632299999996114
+  hidden rotation_11 0 0 -1 1.110929999999594
+  hidden rotation_12 0.7054944011917718 0.7060555103526356 -0.061345465910225036 3.0189573172594883
+  hidden position_12_0 0.04950009157098684
+  hidden rotation_13 0 0 1 8.940696716308595e-08
+  hidden position_13_0 0.07854001511785079
+  hidden rotation_14 0 0 -1 0.44145998488215177
+  hidden position_14_0 -1.1632299999996112
+  hidden rotation_15 0 0 -1 1.1109299999996114
+  hidden rotation_16 0 0 1 8.940696716308595e-08
+  hidden position_16_0 0.07854001534727852
+  hidden rotation_17 0 0 -1 0.44145998465271585
+  hidden position_17_0 -1.163229999999587
+  hidden rotation_18 0 0 -1 1.1109299999996383
+  translation 0 0 0.4
+  name "ur5e"
+  controller "eval_ctrl_pw"
+  supervisor TRUE
+  selfCollision FALSE
+  toolSlot [
+    Robotiq3fGripper {
+      name "gripper"
+    }
+  ]
+}
+DEF CAN_PICK_ZONE Solid {
+  translation 0 0.65 0.085
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0.78 0.16
+        roughness 0.8
+        metalness 0
+      }
+      geometry Box {
+        size 0.2 0.3 0.004
+      }
+    }
+  ]
+  name "can_pick_zone"
+  boundingObject Box {
+    size 0.2 0.3 0.004
+  }
+  locked TRUE
+}
+DEF PRODUCT_10 Can {
+  hidden linearVelocity_0 -0.4999017912873625 -1.7249633980061688e-10 4.227819657487555e-05
+  hidden angularVelocity_0 2.8397169603692045e-09 0.0016086905433123798 2.2305522009610753e-13
+  translation 2.813916319537069 0.6499999999848493 0.21105560824053782
+  rotation 8.624361490791838e-07 0.9999999999996281 1.265505166915075e-10 0.0002875880697892918
+  name "coca_cola_can_10"
+}
+DEF PRODUCT_9 Can {
+  hidden linearVelocity_0 -0.4999146620832209 -1.8462163452466299e-10 5.254051108590299e-05
+  hidden angularVelocity_0 3.036595492293736e-09 0.0013976824582204424 2.9308957455641907e-13
+  translation 2.5139181632599694 0.6499999999899174 0.21105896095167065
+  rotation 5.290062605546615e-07 0.9999999999998599 7.236111672395879e-11 0.0003120354189474128
+  name "coca_cola_can_9"
+}
+DEF PRODUCT_8 Can {
+  hidden linearVelocity_0 -0.49991466214221575 4.196277207766255e-10 5.0519142638956204e-05
+  hidden angularVelocity_0 -6.855825574906108e-09 0.001397681805168691 3.614279631129139e-13
+  translation 2.2139185386455402 0.6500000000227755 0.2110617793080772
+  rotation -1.1947072252600758e-06 0.9999999999992862 -1.6101773664012717e-10 0.00031203543334278283
+  name "coca_cola_can_8"
+}
+DEF PRODUCT_7 Can {
+  hidden linearVelocity_0 -0.5002858364814735 1.278160286961069e-10 -7.84279320983753e-05
+  hidden angularVelocity_0 -2.080392404198985e-09 -0.004678262960734097 1.8435117234495626e-13
+  translation 1.913916624548117 0.6500000000237124 0.21106387191498358
+  rotation -1.4131449766710421e-06 0.9999999999990016 -2.2103355181818094e-10 0.00027466403792939106
+  name "coca_cola_can_7"
+}
+DEF PRODUCT_6 Can {
+  hidden linearVelocity_0 -0.4999017914692198 -2.220973021967567e-10 3.4192750535122116e-05
+  hidden angularVelocity_0 3.6454761694437903e-09 0.0016086888157301697 1.9793465497969656e-13
+  translation 1.6139178057140087 0.6499999999805468 0.21106688166945214
+  rotation 1.1073131266160548e-06 0.999999999999387 1.6243908064343117e-10 0.00028758824069565923
+  name "coca_cola_can_6"
+}
+DEF PRODUCT_5 Can {
+  hidden linearVelocity_0 -0.5002858370058144 7.99477116200139e-11 -8.247078239544822e-05
+  hidden angularVelocity_0 -1.3000571085742817e-09 -0.004678270918826539 2.3303878114564336e-13
+  translation 1.3139174275557812 0.6500000000148185 0.2110695086174666
+  rotation -8.831124785689712e-07 0.9999999999996102 -1.3760559567658259e-10 0.0002746639380184717
+  name "coca_cola_can_5"
+}
+DEF PRODUCT_4 Can {
+  hidden linearVelocity_0 -0.49989958854732736 2.965743764827472e-10 3.6804604811280494e-05
+  hidden angularVelocity_0 -4.847783904608975e-09 0.0016444385111401563 3.4989849026466716e-13
+  translation 1.013919431955466 0.6500000000192665 0.21107276305222683
+  rotation -1.048408904030219e-06 0.9999999999994506 -1.4542591299134458e-10 0.00030079899417253874
+  name "coca_cola_can_4"
+}
+DEF PRODUCT_3 Can {
+  hidden linearVelocity_0 -0.49989958842952725 -3.960269018597669e-10 3.4783288374630126e-05
+  hidden angularVelocity_0 6.487852493979646e-09 0.0016444407521044766 2.6634798443399864e-13
+  translation 0.7139198458334506 0.6499999999742203 0.21107558140425378
+  rotation 1.4029764049975839e-06 0.9999999999990158 1.9614884255426256e-10 0.00030079897430993505
+  name "coca_cola_can_3"
+}
+DEF PRODUCT_2 Can {
+  hidden linearVelocity_0 -0.499914662762841 -2.0386682931802276e-10 3.839074492042465e-05
+  hidden angularVelocity_0 3.3408224006988787e-09 0.001397673521920485 2.9086998211768236e-13
+  translation 0.4139209114380159 0.6499999999889046 0.21107868945298056
+  rotation 5.82103612015596e-07 0.9999999999998306 7.944951075627744e-11 0.00031203550928499027
+  name "coca_cola_can_2"
+}
+DEF PRODUCT Can {
+  hidden linearVelocity_0 -0.5002858380545809 -6.078680262667428e-12 -9.055648573280919e-05
+  hidden angularVelocity_0 1.0169514900703076e-10 -0.004678286836394627 3.2057623210768384e-13
+  translation 0.11391858236546945 0.6499999999988427 0.21108078202667319
+  rotation 6.903801439110534e-08 0.9999999999999977 1.1601985266758685e-11 0.00027466373825478046
+  name "coca_cola_can"
+}
+DEF RACKET_PLACE_ZONE Solid {
+  translation 0 -0.65 0.085
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.15 0.72 0.22
+        roughness 0.8
+        metalness 0
+      }
+      geometry Box {
+        size 0.2 0.3 0.004
+      }
+    }
+  ]
+  name "racket_place_zone"
+  boundingObject Box {
+    size 0.2 0.3 0.004
+  }
+  locked TRUE
+}
+DEF TARGET PlasticCrate {
+  hidden linearVelocity_0 1.1909885371783184e-10 -1.808017299698605e-17 5.1515194881344255e-11
+  hidden angularVelocity_0 1.692841919047819e-16 8.566838044639377e-17 1.9416158526048356e-17
+  translation -0.00039989559980213406 -0.65 0.14979987821800864
+  rotation -3.002809584587562e-13 1 -5.707543486509129e-13 4.856978048830495e-06
+  name "target_holder_active"
+  size 0.5 0.4 0.25
+  mass 1
+}
+DEF HOLDER_SLOT_GRID_ACTIVE Solid {
+  translation 0 -0.65 0.35
+  children [
+    Pose {
+      translation -0.15 -0.07 0
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.95 0.95 0.98
+            roughness 0.25
+            metalness 0.2
+          }
+          geometry Cylinder {
+            height 0.01
+            radius 0.028
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.05 -0.07 0
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.95 0.95 0.98
+            roughness 0.25
+            metalness 0.2
+          }
+          geometry Cylinder {
+            height 0.01
+            radius 0.028
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.05 -0.07 0
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.95 0.95 0.98
+            roughness 0.25
+            metalness 0.2
+          }
+          geometry Cylinder {
+            height 0.01
+            radius 0.028
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.15 -0.07 0
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.95 0.95 0.98
+            roughness 0.25
+            metalness 0.2
+          }
+          geometry Cylinder {
+            height 0.01
+            radius 0.028
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.15 0.07 0
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.95 0.95 0.98
+            roughness 0.25
+            metalness 0.2
+          }
+          geometry Cylinder {
+            height 0.01
+            radius 0.028
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.05 0.07 0
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.95 0.95 0.98
+            roughness 0.25
+            metalness 0.2
+          }
+          geometry Cylinder {
+            height 0.01
+            radius 0.028
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.05 0.07 0
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.95 0.95 0.98
+            roughness 0.25
+            metalness 0.2
+          }
+          geometry Cylinder {
+            height 0.01
+            radius 0.028
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.15 0.07 0
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.95 0.95 0.98
+            roughness 0.25
+            metalness 0.2
+          }
+          geometry Cylinder {
+            height 0.01
+            radius 0.028
+          }
+        }
+      ]
+    }
+  ]
+  name "holder_slot_grid_active"
+  locked TRUE
+}
+DEF TARGET_NEXT PlasticCrate {
+  translation 0.6300000075183017 -0.010000000000000002 0.18490190000000012
+  rotation -4.411911064333282e-08 0.9999999999999818 1.8626050564887928e-07 9.276460419711286e-11
+  name "target_holder_next"
+  size 0.3 0.3 0.2
+  mass 1
+}
+DEF REJECT_BIN Solid {
+  translation 0.63 -0.01 0.11
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.1 0.35 1
+        roughness 0.6
+        metalness 0
+      }
+      geometry Box {
+        size 0.3 0.3 0.15
+      }
+    }
+  ]
+  name "reject_bin"
+  boundingObject Box {
+    size 0.3 0.3 0.15
+  }
+}
+DEF CAMERA_ROBOT Robot {
+  translation 0.369683 1.41912 0.827406
+  rotation -0.2314991008212371 0.44721319476787336 -0.8639493762625625 1.82347
+  children [
+    Camera {
+      rotation 1 0 0 0.7854
+      name "45deg_camera"
+      fieldOfView 1.2
+      width 640
+      height 640
+      near 0.05
+      far 25
+    }
+  ]
+  name "camera_robot"
+  controller "camera_detect_abl"
+}
+DEF LANE_BORDER_FRONT_LEFT Solid {
+  translation -0.65 0.65 0.05
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.95 0.95 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.02 0.4 0.01
+      }
+    }
+  ]
+  name "lane_border_front_left"
+  locked TRUE
+}
+DEF LANE_BORDER_FRONT_RIGHT Solid {
+  translation 0.65 0.65 0.05
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.95 0.95 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.02 0.4 0.01
+      }
+    }
+  ]
+  name "lane_border_front_right"
+  locked TRUE
+}
+DEF LANE_BORDER_BACK_LEFT Solid {
+  translation -0.65 -0.65 0.05
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.95 0.95 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.02 0.4 0.01
+      }
+    }
+  ]
+  name "lane_border_back_left"
+  locked TRUE
+}
+DEF LANE_BORDER_BACK_RIGHT Solid {
+  translation 0.65 -0.65 0.05
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.95 0.95 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.02 0.4 0.01
+      }
+    }
+  ]
+  name "lane_border_back_right"
+  locked TRUE
+}
+DEF CONVEYOR_SUPERVISOR Robot {
+  children [
+    Emitter {
+      name "emitter_supervisor"
+      channel 2
+    }
+    Receiver {
+      name "receiver_supervisor"
+      channel 1
+    }
+  ]
+  name "conveyor_supervisor"
+  controller "conveyor_supervisor_pw"
+  supervisor TRUE
+}
+DEF FAULT_SUPERVISOR Robot {
+  name "eval_supervisor"
+  controller "eval_supervisor"
+  supervisor TRUE
+}
+DEF OBSTACLE Solid {
+  translation 2.859971211956469e-17 -4 0.14995095000000006
+  rotation 0.828317168942605 0.12611406348079204 -0.545880857538777 2.023752758236068e-16
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0.3 0
+        roughness 0.8
+        metalness 0
+      }
+      geometry Box {
+        size 0.12 0.12 0.3
+      }
+    }
+  ]
+  name "obstacle"
+  boundingObject Box {
+    size 0.12 0.12 0.3
+  }
+  physics Physics {
+    density -1
+    mass 0.5
+  }
+  linearVelocity 3.4053433910880313e-18 2.6957828588992307e-18 -1.5205614545266144e-15
+  angularVelocity -4.452750031423289e-30 2.5522368382182237e-17 -4.4589888264116936e-17
+}
+DEF WRONG_PRODUCT Solid {
+  translation 5.040717127257295 -5.035571233746079 0.03296075999997597
+  rotation -0.652688391467256 -0.36055992563648054 -0.6663290505965516 2.4956672075677653
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 0.2 1
+        roughness 0.4
+        metalness 0
+      }
+      geometry Cylinder {
+        height 0.1
+        radius 0.033
+      }
+    }
+  ]
+  name "wrong_product"
+  boundingObject Cylinder {
+    height 0.1
+    radius 0.033
+  }
+  physics Physics {
+    density -1
+    mass 0.2
+  }
+  linearVelocity 0.37791287971216614 -0.25889300893913875 7.584207462883418e-13
+  angularVelocity 7.845242695125417 11.451905445823213 7.767581494373124e-12
+}
+DEF WRONG_COLOR Solid {
+  translation 11.22016870494346 -1.9781553255667987 2.5895527331424284
+  rotation -0.49425811858161856 -0.6223275588953873 -0.6069739052508492 1.292414147939257
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0.1 0
+        roughness 0.4
+        metalness 0
+      }
+      geometry Cylinder {
+        height 0.1
+        radius 0.033
+      }
+    }
+  ]
+  name "wrong_color"
+  boundingObject Cylinder {
+    height 0.1
+    radius 0.033
+  }
+  physics Physics {
+    density -1
+    mass 0.2
+  }
+  linearVelocity 11.476910069707639 8.108852969243998 4.6117182734770665
+  angularVelocity -5006.461899632914 -6624.630227891732 5572.218013612457
+}

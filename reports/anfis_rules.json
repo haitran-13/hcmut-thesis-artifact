@@ -1,0 +1,125 @@
+{
+ "checkpoint": "/media/haitran/Data/1.Master/1.Research/acivs-rerun-c4/models/anfis/dev/anfis_kx_k10_x0.124703.pt",
+ "target_fn": "clip(kl/10.0 + x3_std/0.124703, 0.0, 1.0)",
+ "domain": {
+  "e": [
+   0,
+   12.5
+  ],
+  "x3_std": [
+   0,
+   0.37410899999999997
+  ]
+ },
+ "grid": "201x201",
+ "rules": [
+  {
+   "rule": 1,
+   "e_centre": 2.138875961303711,
+   "e_width": 1.8448848496693988,
+   "e_label": "low",
+   "x3_centre": -0.9729203581809998,
+   "x3_width": 0.22516802350862236,
+   "x3_label": "low (centre below the domain)",
+   "b_e": 0.6957686543464661,
+   "b_x3": 6.207569122314453,
+   "b_0": -2.692613363265991,
+   "alpha_at_centre": 0.23068444116773895,
+   "band": "Caution",
+   "dominant_share": 0.12103660800475236
+  },
+  {
+   "rule": 2,
+   "e_centre": 1.2596009969711304,
+   "e_width": 2.6106955003643804,
+   "e_label": "low",
+   "x3_centre": 1.732297420501709,
+   "x3_width": 0.34747621943263934,
+   "x3_label": "high (centre above the domain)",
+   "b_e": 1.0131899118423462,
+   "b_x3": 3.1919310092926025,
+   "b_0": 4.132646083831787,
+   "alpha_at_centre": 0.9986455321208088,
+   "band": "Critical",
+   "dominant_share": 0.03301898467859706
+  },
+  {
+   "rule": 3,
+   "e_centre": 3.5949981212615967,
+   "e_width": 1.6606344109797182,
+   "e_label": "low",
+   "x3_centre": -0.6703367233276367,
+   "x3_width": 0.14335498235515623,
+   "x3_label": "low (centre below the domain)",
+   "b_e": -0.34861376881599426,
+   "b_x3": 1.1957032680511475,
+   "b_0": -1.309250831604004,
+   "alpha_at_centre": 0.0715900910974751,
+   "band": "Safe",
+   "dominant_share": 4.950372515531794e-05
+  },
+  {
+   "rule": 4,
+   "e_centre": 6.711907386779785,
+   "e_width": 2.4669385869535763,
+   "e_label": "medium",
+   "x3_centre": 0.5127298831939697,
+   "x3_width": 0.09219537344032308,
+   "x3_label": "high (centre above the domain)",
+   "b_e": 0.019451141357421875,
+   "b_x3": 1.0465588569641113,
+   "b_0": 4.171224594116211,
+   "alpha_at_centre": 0.9909267126752017,
+   "band": "Critical",
+   "dominant_share": 0.6555035766441425
+  },
+  {
+   "rule": 5,
+   "e_centre": 11.337610244750977,
+   "e_width": 0.4048954932602719,
+   "e_label": "high",
+   "x3_centre": 0.7886906862258911,
+   "x3_width": 0.25924489008355134,
+   "x3_label": "high (centre above the domain)",
+   "b_e": 0.4992665946483612,
+   "b_x3": -0.07185105979442596,
+   "b_0": 0.4823974668979645,
+   "alpha_at_centre": 0.9977976101566773,
+   "band": "Critical",
+   "dominant_share": 0.1285611742283607
+  },
+  {
+   "rule": 6,
+   "e_centre": 11.41221809387207,
+   "e_width": 0.401589145197523,
+   "e_label": "high",
+   "x3_centre": 0.8226356506347656,
+   "x3_width": 0.26618830764362034,
+   "x3_label": "high (centre above the domain)",
+   "b_e": 0.22199364006519318,
+   "b_x3": -0.10338424891233444,
+   "b_0": 0.26893386244773865,
+   "alpha_at_centre": 0.9406822442612753,
+   "band": "Critical",
+   "dominant_share": 0.0618301527189921
+  }
+ ],
+ "fit": {
+  "rmse": 0.018632216573327746,
+  "max_abs": 0.17031973267319422,
+  "mean_abs": 0.013135098483430136,
+  "argmax": {
+   "e": 0.0,
+   "x3_std": 0.084174525,
+   "alpha": 0.8453197326731943,
+   "alpha_star": 0.675
+  },
+  "band_agreement": 0.9875250612608599
+ },
+ "monotone": {
+  "min_step_e_below_095": 0.0012393222136344306,
+  "min_step_x3_below_095": 0.0036720409471636684,
+  "max_drop_at_or_above_095": 0.00031833757936539087,
+  "share_at_or_above_095": 0.8828989381450955
+ }
+}

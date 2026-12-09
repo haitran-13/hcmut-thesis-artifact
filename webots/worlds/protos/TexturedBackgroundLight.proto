@@ -1,0 +1,13 @@
+#VRML_SIM R2025a utf8
+
+PROTO TexturedBackgroundLight [
+  field SFString texture "factory"
+]
+{
+  DirectionalLight {
+    direction -0.4 -0.6 -1
+    color 1 1 1
+    intensity 0.9
+    castShadows TRUE
+  }
+}

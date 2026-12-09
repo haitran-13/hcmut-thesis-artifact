@@ -1,0 +1,145 @@
+{
+ "train": {
+  "s1": {
+   "episodes_checkpoint": 600,
+   "episodes_log": 600,
+   "return_first100": -561.6,
+   "return_last100": -422.0,
+   "reached": [
+    525,
+    600
+   ],
+   "per_fault": {
+    "nominal": [
+     126,
+     126
+    ],
+    "weak": [
+     101,
+     111
+    ],
+    "jerky": [
+     85,
+     115
+    ],
+    "pause": [
+     116,
+     118
+    ],
+    "vibration": [
+     97,
+     130
+    ]
+   },
+   "can_gate": {
+    "picks_checked": 477,
+    "knocked": 0,
+    "min_gap": 0.2,
+    "invalid_supply": 0,
+    "pass": true
+   }
+  },
+  "s2": {
+   "episodes_checkpoint": 600,
+   "episodes_log": 600,
+   "return_first100": -692.7,
+   "return_last100": -464.8,
+   "reached": [
+    530,
+    600
+   ],
+   "per_fault": {
+    "nominal": [
+     112,
+     112
+    ],
+    "weak": [
+     105,
+     107
+    ],
+    "jerky": [
+     86,
+     111
+    ],
+    "pause": [
+     122,
+     122
+    ],
+    "vibration": [
+     105,
+     148
+    ]
+   },
+   "can_gate": {
+    "picks_checked": 471,
+    "knocked": 0,
+    "min_gap": 0.2,
+    "invalid_supply": 0,
+    "pass": true
+   }
+  },
+  "s3": {
+   "episodes_checkpoint": 600,
+   "episodes_log": 600,
+   "return_first100": -596.3,
+   "return_last100": -427.9,
+   "reached": [
+    522,
+    600
+   ],
+   "per_fault": {
+    "nominal": [
+     120,
+     120
+    ],
+    "weak": [
+     114,
+     120
+    ],
+    "jerky": [
+     86,
+     125
+    ],
+    "pause": [
+     114,
+     114
+    ],
+    "vibration": [
+     88,
+     121
+    ]
+   },
+   "can_gate": {
+    "picks_checked": 464,
+    "knocked": 2,
+    "min_gap": 0.2,
+    "invalid_supply": 0,
+    "pass": false
+   }
+  }
+ },
+ "supply_audit": {
+  "dev": {
+   "cells": 42,
+   "invalid_supply_total": 0,
+   "nonzero": {}
+  },
+  "test_b": {
+   "cells": 42,
+   "invalid_supply_total": 0,
+   "nonzero": {}
+  },
+  "test_a": {
+   "cells": 30,
+   "invalid_supply_total": 2,
+   "nonzero": {
+    "off/pause": 2
+   }
+  },
+  "test_c": {
+   "cells": 42,
+   "invalid_supply_total": 0,
+   "nonzero": {}
+  }
+ }
+}

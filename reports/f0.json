@@ -1,0 +1,18 @@
+{
+ "noseed_new_vs_rerun": {
+  "pass": true,
+  "max_rad": 0.0,
+  "episodes": 5
+ },
+ "seed11_new_vs_rerun": {
+  "pass": true,
+  "max_rad": 0.0,
+  "episodes": 5
+ },
+ "weak_s1_vs_nominal": {
+  "pass": true,
+  "max_rad": 0.0,
+  "episodes": 5
+ },
+ "pass": true
+}

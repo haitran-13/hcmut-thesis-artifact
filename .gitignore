@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+results/*/
+results/*.json
+reports/*.md
+reports/old/
+!results/train/
+results/train/*
+!results/train/sac_s[123].pt

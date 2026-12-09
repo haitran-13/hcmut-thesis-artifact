@@ -1,0 +1,8 @@
+# Python 3.10.12, installed for the system interpreter that Webots R2025a uses to start controllers.
+numpy==2.2.6
+scipy==1.15.3
+torch==2.10.0
+onnxruntime==1.23.2
+opencv-python==5.0.0.93
+matplotlib==3.10.9
+onnx==1.21.0
