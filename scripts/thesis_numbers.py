@@ -12,6 +12,7 @@ import datetime
 import json
 import math
 import os
+import platform
 import re
 import sys
 import tempfile
@@ -96,7 +97,8 @@ class Block:
 def n1(root: Path) -> dict:
     out = {"source": "latency=XXms of [Cam45-Detect] lines in results/<block>/<mode>/<fault>/anomaly_run.log, all phases, ep0 included",
            "note": "the camera controller prints one sample every 20 camera steps; the sample times its own loop (DINOv2, RSSM, ANFIS, Layer 1), "
-                   "not the SAC actor; percentiles nearest-rank", "cpu": cpu()}
+                   "not the SAC actor; percentiles nearest-rank",
+           "recording_host": json.loads((P / "provenance/recording_host.json").read_text())}
     for blk, br in BLOCKS.items():
         per = {b: [float(x) for f in DEV_FAULTS for x in LAT.findall((root / blk / b / f / "anomaly_run.log").read_text())] for b in br}
         out[blk] = {"per_mode": {b: {**pcts(v), "over_100ms": over(v)} for b, v in per.items()},
@@ -108,7 +110,9 @@ def n1(root: Path) -> dict:
 
 
 def cpu() -> str:
-    return next((l.split(":", 1)[1].strip() for l in Path("/proc/cpuinfo").read_text().splitlines() if l.startswith("model name")), "unknown")
+    info = Path("/proc/cpuinfo")
+    name = next((l.split(":", 1)[1].strip() for l in info.read_text().splitlines() if l.startswith("model name")), "") if info.exists() else ""
+    return name or platform.processor() or platform.uname().machine or "unknown"
 
 
 def n1b(B: Block) -> dict:
@@ -118,7 +122,8 @@ def n1b(B: Block) -> dict:
     from test_pw import NEW, funcs  # the controller's own _pw_tag and _pw_agent, loaded as test_pw.test_policies
     import pw_core as pc
     src = funcs(NEW)[0]
-    out = {"cpu": cpu(), "torch": torch.__version__, "torch_threads": torch.get_num_threads(), "warmup": 10, "runs": 30,
+    out = {"reproduction_host": {"cpu": cpu(), "os": f"{platform.system()} {platform.release()}", "torch": torch.__version__,
+                                 "threads": torch.get_num_threads()}, "warmup": 10, "runs": 30,
            "obs_source": "block B <policy>/jerky episode 1: q and alpha of the recorded TRANSIT frames (alpha one step behind, as "
                          "gate_opened), history and previous u replayed with the deterministic actor on gate-open steps; not bit-exact "
                          "controller state, timing only", "per_seed": {}}

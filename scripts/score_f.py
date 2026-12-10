@@ -755,7 +755,9 @@ def _test_selftest(t: str) -> None:
         "no_pairs_and_zero_diffs": (base | {("on_s1", W): "S" * 10}, win | {("on_s2", W): (100.0, 2.0)} | {("gq90", W): (100.0, 2.0)}, 0, [], lambda r: (
             pol(r, "on_s1", "4_vs_gq90")["weak_pairs"] == 0 and pol(r, "on_s1", "4_vs_gq90")["jd8_on"] is None and pol(r, "on_s1", "4_vs_gq90")["wilcoxon_p"] is None
             and pol(r, "on_s2", "4_vs_gq90")["wilcoxon_p"] is None
-            and near(pol(r, "on_s3", "4_vs_gq90")["wilcoxon_p"], 0.0038429, 1e-6)  # one zero difference dropped, 9 negative pairs: scipy falls back to the normal approximation
+            # one zero difference dropped, 9 negative pairs. SciPy 1.15.3 (pinned) runs the exact test: p = 1/2^9.
+            # SciPy <= 1.10 fell back to the normal approximation when a zero difference was present: p = 0.0038429.
+            and near(pol(r, "on_s3", "4_vs_gq90")["wilcoxon_p"], 0.001953125, 1e-9)
             and pol(r, "on_s3", "4_vs_gq90")["pass"] is True and r["criteria"]["4_vs_gq90"] is False and r["Q2"] is False and r["Q1"] is True)),
         "short_transit": (base, win, 0, [], lambda r: (
             pol(r, "on_s1", "2_nominal")["short_transit_skipped"] == 1 and pol(r, "on_s1", "2_nominal")["pairs_acc"] == 9

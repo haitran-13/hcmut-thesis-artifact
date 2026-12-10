@@ -2,13 +2,13 @@
 """Compare a rescored JSON with the committed one: compare_json.py <new> <reference>. Exit 1 on any difference outside EXPECTED.
 
 EXPECTED lists the fields that cannot match by construction (README, section Expected differences):
-wall-clock timings of the SAC actor and the torch build that timed them, a note added by a later subcommand,
+wall-clock timings of the SAC actor and the host that timed them (N1b reproduction_host), a note added by a later subcommand,
 fields added to the scorer after a phase was scored, and the absolute checkpoint path recorded by anfis_rules. Floats equal to 1e-9 (relative) count as equal.
 """
 import json
 import sys
 
-EXPECTED = ("/N1b/per_seed", "/N1b/torch", "/N1b/cpu", "/N11/actor_", "/N12/note", "/checkpoint")
+EXPECTED = ("/N1b/per_seed", "/N1b/reproduction_host", "/N11/actor_", "/N12/note", "/checkpoint")
 ADDED_LATER = ("placed", "jd8_mean", "timeouts", "fuzzy_coverage")
 
 

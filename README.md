@@ -28,6 +28,8 @@ Every number in the thesis comes from a JSON file in `reports/`. A script in `sc
 | `training/` | Training and export of Modules 1–3: encoder ONNX export, ANFIS fit, RSSM training report, C4 crop study. |
 | `sha256_*.txt` | Hash lists that the runners check before every phase. |
 | `provenance/sha256_original/` | The same lists as they were when the experiments ran (see Changes from the original run). |
+| `provenance/recording_host.json` | The machine that ran the Webots blocks and recorded the latency samples. |
+| `provenance/prereg_chronology.md` | Commit, time and sha256 of the preregistration before each run it governs; origin of the inherited ANFIS and Layer 1 constants. |
 
 ## Naming
 
@@ -116,19 +118,35 @@ The script does the following:
 - compares each output with the committed file, field by field;
 - runs the offline tests: scorer selftests, `test_pw.py` (controller logic on a fake Webots) and the `abl_core` selftest.
 
+At the end it prints the failures in three groups: software errors (a command exits with a code other than 0), failed selftests, and output mismatches. It exits with code 0 only when there is none, and with code 1 otherwise.
+
+#### Scope
+
+All 25 outputs match on the machine that recorded the logs: Ubuntu 22.04, x86-64, Python 3.10.12, with the pinned versions of `requirements.txt` installed for `/usr/bin/python3`.
+
+An independent check on macOS gave the following results. They were obtained before the `cpu()` fix in `thesis_numbers.py`.
+- 21 of the 25 outputs matched unchanged.
+- 2 outputs differed in 4 `alpha_mean` values, by about 1e-8.
+- 2 outputs were not written, because `thesis_numbers.py` read `/proc/cpuinfo`. It now falls back to `platform` when that file is absent.
+
+25/25 has not been confirmed on another machine. On another platform, floating-point values can differ in the last digits.
+
 The scorers rewrite files in `reports/`, and the script keeps a copy of the committed files in a temporary folder. Restore the committed files with `git checkout reports`.
 
 #### Expected differences
 
 `compare_json.py` reports these fields and does not count them as mismatches:
-- `N1b` and `N11` actor times in `thesis_numbers.json`. They are wall-clock times of the SAC actor, measured again on every run.
-- `N12/note` in `thesis_numbers.json`. A later subcommand (`thesis_numbers.py n12`) added this note.
+- `N1b/per_seed` and the `N11` actor times in `thesis_numbers.json`. They are wall-clock times of the SAC actor, measured again on every run. The committed values are the ones cited in the thesis.
+- `N1b/reproduction_host` in `thesis_numbers.json`: the CPU, OS, torch build and thread count of the machine that timed the actor. `N1/recording_host` describes the machine that recorded the camera latency samples; it is read from `provenance/recording_host.json` and does not change between runs.
+- `N12/note` in `thesis_numbers.json`. It records that the committed actor times are the thesis values.
 - `placed`, `jd8_mean`, `timeouts` and `fuzzy_coverage` in `dev.json`. These four descriptive fields were added to the scorer after dev was scored. All other fields match.
 - `checkpoint` in `anfis_rules.json`. It is the absolute path of the input file.
 
-`score_f.py f1` exits with code 1 by design: the scorer returns 1 when a pilot fails, and F1 did not pass (the thesis reports this).
+`score_f.py f1` exits with code 1 by design: the scorer returns 1 when a pilot fails, and F1 did not pass (the thesis reports this). `reproduce.sh` prints `EXPECTED FAIL` for this command and does not count it. It is the only exception.
 
-One selftest case is known to fail with the pinned SciPy 1.15.3: `no_pairs_and_zero_diffs` in `score_f.py selftest`. It checks a Wilcoxon p-value on synthetic pairs that contain zero differences. The expected value comes from SciPy 1.10.1, which treats zero differences differently. The original folder fails the same way under SciPy 1.15.3. The real block B result does not depend on this case: `test_b.json` matches under both versions.
+The selftest case `no_pairs_and_zero_diffs` in `score_f.py selftest` checks a Wilcoxon p-value on synthetic pairs with one zero difference and nine negative differences. Its expected value is set for the pinned SciPy 1.15.3, which drops the zero and runs the exact test (p = 1/2^9). SciPy 1.10.1 and earlier used the normal approximation (p = 0.0038429), so the case fails under those versions. The real block B result does not depend on this case: `test_b.json` matches under both versions.
+
+The scorers `score_abl2.py`, `score_abl3.py` and `score_c5.py` do not overwrite a dated Markdown report (`reports/<date>_<name>.md`). `reproduce.sh` moves such reports from an earlier run into its temporary folder, so it can run twice on the same day.
 
 #### Paths
 
@@ -197,11 +215,13 @@ This repository is a copy of the experiment folder. The changes are listed here.
 - Checks:
   - The policy-path check in `score_f.py`, `score_abl.py`, `score_abl2.py` and `score_abl3.py` also accepts the folder where the runs were recorded (`RECORDED_ROOT`).
   - `train_nominal_gate_cause.e0` reads `ep*_emb0.npy` (the frame-0 row) when the full `ep*_emb.npy` is absent.
+- `score_f.py`: the expected p-value of the selftest case `no_pairs_and_zero_diffs` was updated for SciPy 1.15.3 (see Expected differences).
+- `thesis_numbers.py`: `cpu()` no longer requires `/proc/cpuinfo`; `N1` records `recording_host` from `provenance/recording_host.json`; `N1b` records the timing machine as `reproduction_host`. Only these fields changed in `reports/thesis_numbers.json` and `reports/thesis_numbers_test_c.json`.
 - New files: `scripts/reproduce.sh`, `scripts/compare_json.py`, and `scripts/run_tables.py`. The last one recomputes from the logs the training tables and supply audit that were only in the per-run Markdown reports; its selftest checks every count against the thesis tables.
 - `sha256_*.txt` were recomputed for the edited files. Models, worlds and policies are unchanged; their hashes are the same as in `provenance/sha256_original/`.
 - Not included:
   - smoke runs and the unscored first attempt of F0/F1;
   - per-run Markdown reports;
   - embeddings and images (in the Hugging Face dataset);
-  - the preregistration document itself, which is internal and written in Vietnamese. Its content is summarised in the protocol codes above;
+  - the preregistration document itself, which is internal and written in Vietnamese. Its content is summarised in the protocol codes above, and `provenance/prereg_chronology.md` gives its commit history and hashes;
   - the earlier development stage that fixed the ANFIS target constants (`K = 10`, `X = 0.124703`) and the C4 crop on dev seeds 14 and 15. That stage belongs to a separate repository; this artifact ships its outcome, the checkpoint `models/anfis/dev/anfis_kx_k10_x0.124703.pt`, which a rerun of `training/anfis/` reproduces exactly.

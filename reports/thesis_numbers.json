@@ -3,7 +3,18 @@
  "N1": {
   "source": "latency=XXms of [Cam45-Detect] lines in results/<block>/<mode>/<fault>/anomaly_run.log, all phases, ep0 included",
   "note": "the camera controller prints one sample every 20 camera steps; the sample times its own loop (DINOv2, RSSM, ANFIS, Layer 1), not the SAC actor; percentiles nearest-rank",
-  "cpu": "11th Gen Intel(R) Core(TM) i5-11320H @ 3.20GHz",
+  "recording_host": {
+   "source": "thesis Table 4.x (Workstation and software, tab:sysconfig) and requirements.txt; the host that ran every Webots block and recorded the [Cam45-Detect] latency samples",
+   "cpu": "11th Gen Intel(R) Core(TM) i5-11320H @ 3.20GHz",
+   "ram": "32 GB",
+   "gpu": "none used, all modules on the CPU",
+   "os": "Ubuntu 22.04 LTS",
+   "kernel": "6.8.0",
+   "simulator": "Webots R2025a",
+   "python": "3.10.12",
+   "torch": "2.10.0+cu128, CPU execution, 4 threads",
+   "onnxruntime": "1.23.2, CPUExecutionProvider"
+  },
   "test_b": {
    "per_mode": {
     "c": {
@@ -224,9 +235,12 @@
   }
  },
  "N1b": {
-  "cpu": "11th Gen Intel(R) Core(TM) i5-11320H @ 3.20GHz",
-  "torch": "2.10.0+cu128",
-  "torch_threads": 4,
+  "reproduction_host": {
+   "cpu": "11th Gen Intel(R) Core(TM) i5-11320H @ 3.20GHz",
+   "os": "Linux 6.8.0-149-generic",
+   "torch": "2.10.0+cu128",
+   "threads": 4
+  },
   "warmup": 10,
   "runs": 30,
   "obs_source": "block B <policy>/jerky episode 1: q and alpha of the recorded TRANSIT frames (alpha one step behind, as gate_opened), history and previous u replayed with the deterministic actor on gate-open steps; not bit-exact controller state, timing only",
@@ -7701,6 +7715,71 @@
    }
   }
  },
+ "N12": {
+  "source": "mode c of test_b, first_open on alpha of TRANSIT frames; onset steps {'weak': 0, 'jerky': 5, 'pause': 20, 'vibration': 0, 'speed': 0}; valid episodes as score_f.rows: ep0 and INVALID_SUPPLY excluded",
+  "nominal_transit_steps_median": 64.0,
+  "weak": {
+   "n": 40,
+   "median_steps": 19.0,
+   "iqr_steps": [
+    9.0,
+    30.75
+   ],
+   "min_steps": 7.0,
+   "max_steps": 42.0,
+   "n_before_onset": 0,
+   "median_ms": 152.0
+  },
+  "jerky": {
+   "n": 40,
+   "median_steps": 3.0,
+   "iqr_steps": [
+    2.0,
+    3.0
+   ],
+   "min_steps": 2.0,
+   "max_steps": 5.0,
+   "n_before_onset": 0,
+   "median_ms": 24.0
+  },
+  "pause": {
+   "n": 40,
+   "median_steps": 6.0,
+   "iqr_steps": [
+    6.0,
+    7.0
+   ],
+   "min_steps": -18.0,
+   "max_steps": 7.0,
+   "n_before_onset": 3,
+   "median_ms": 48.0
+  },
+  "vibration": {
+   "n": 39,
+   "median_steps": 7.0,
+   "iqr_steps": [
+    4.0,
+    31.5
+   ],
+   "min_steps": 2.0,
+   "max_steps": 45.0,
+   "n_before_onset": 0,
+   "median_ms": 56.0
+  },
+  "speed": {
+   "n": 40,
+   "median_steps": 6.0,
+   "iqr_steps": [
+    6.0,
+    7.0
+   ],
+   "min_steps": 3.0,
+   "max_steps": 8.0,
+   "n_before_onset": 0,
+   "median_ms": 48.0
+  },
+  "note": "the N1b per_seed and N11 actor_ times are those cited in the thesis (timed on the reproduction_host above); a rerun re-times them"
+ },
  "N11": {
   "source": "per-policy values from reports/test_b.json (policies, report) and from N1b, N4, N6, N7 of this file; order seed 1, 2, 3",
   "rsr_minus_failsafe": {
@@ -7982,70 +8061,5 @@
    "min": 0.07864300278015435,
    "max": 0.08077500388026237
   }
- },
- "N12": {
-  "source": "mode c of test_b, first_open on alpha of TRANSIT frames; onset steps {'weak': 0, 'jerky': 5, 'pause': 20, 'vibration': 0, 'speed': 0}; valid episodes as score_f.rows: ep0 and INVALID_SUPPLY excluded",
-  "nominal_transit_steps_median": 64.0,
-  "weak": {
-   "n": 40,
-   "median_steps": 19.0,
-   "iqr_steps": [
-    9.0,
-    30.75
-   ],
-   "min_steps": 7.0,
-   "max_steps": 42.0,
-   "n_before_onset": 0,
-   "median_ms": 152.0
-  },
-  "jerky": {
-   "n": 40,
-   "median_steps": 3.0,
-   "iqr_steps": [
-    2.0,
-    3.0
-   ],
-   "min_steps": 2.0,
-   "max_steps": 5.0,
-   "n_before_onset": 0,
-   "median_ms": 24.0
-  },
-  "pause": {
-   "n": 40,
-   "median_steps": 6.0,
-   "iqr_steps": [
-    6.0,
-    7.0
-   ],
-   "min_steps": -18.0,
-   "max_steps": 7.0,
-   "n_before_onset": 3,
-   "median_ms": 48.0
-  },
-  "vibration": {
-   "n": 39,
-   "median_steps": 7.0,
-   "iqr_steps": [
-    4.0,
-    31.5
-   ],
-   "min_steps": 2.0,
-   "max_steps": 45.0,
-   "n_before_onset": 0,
-   "median_ms": 56.0
-  },
-  "speed": {
-   "n": 40,
-   "median_steps": 6.0,
-   "iqr_steps": [
-    6.0,
-    7.0
-   ],
-   "min_steps": 3.0,
-   "max_steps": 8.0,
-   "n_before_onset": 0,
-   "median_ms": 48.0
-  },
-  "note": "added 2026-12-05 by scripts/thesis_numbers.py n12; the other keys are kept from commit ead786b (a rerun re-times N1b under a different torch build, see N1b.torch)"
  }
 }

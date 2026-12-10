@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Rescore every phase from the shipped episode logs and compare each output with the committed reports/ file.
 # Usage: bash scripts/reproduce.sh        (PY=/path/to/python3 to choose the interpreter)
+# Exit 0 only when every command exits 0 (one named exception: score_f.py f1), every selftest passes and every output matches.
 set -u
 cd "$(dirname "$0")/.."
 PY=${PY:-python3}
@@ -13,8 +14,17 @@ fi
 REF=$(mktemp -d)
 cp -r reports "$REF/"
 FAIL=0
-run() { echo "### $*"; "$PY" "$@" > "$REF/log_$(echo "$*" | tr ' /' '__').txt" 2>&1; echo "exit $? (log $REF/log_$(echo "$*" | tr ' /' '__').txt)"; }
-cmp_json() { "$PY" scripts/compare_json.py "$1" "$2" || FAIL=1; }
+SOFT=""; SELF=""; DIFF=""
+mv reports/*_abl2.md reports/*_abl3.md reports/*_test_c.md "$REF/" 2>/dev/null  # dated reports of an earlier run block a rescore on the same day
+run() {
+  local log="$REF/log_$(echo "$*" | tr ' /' '__').txt" rc
+  echo "### $*"; "$PY" "$@" > "$log" 2>&1; rc=$?; echo "exit $rc (log $log)"
+  [ $rc = 0 ] && return
+  if [ "$*" = "scripts/score_f.py f1" ] && [ $rc = 1 ]; then echo "EXPECTED FAIL: pilot F1 does not pass (reported in the thesis)"; return; fi
+  FAIL=1
+  case "$*" in *selftest*|scripts/test_pw.py|*abl_core.py) SELF="$SELF; $*" ;; *) SOFT="$SOFT; $* (exit $rc)" ;; esac
+}
+cmp_json() { "$PY" scripts/compare_json.py "$1" "$2" || { FAIL=1; DIFF="$DIFF; $1"; }; }
 
 rm -f results/*.json
 for ph in f0 f1 f1b f1c f2 dev test_b test_a; do run scripts/score_f.py $ph; cmp_json results/$ph.json "$REF/reports/$ph.json"; done
@@ -39,4 +49,8 @@ for t in "scripts/score_f.py selftest" "scripts/score_abl.py selftest" "scripts/
   run $t
 done
 echo "reference copy of reports/: $REF"
-[ $FAIL = 0 ] && echo "ALL OUTPUTS MATCH (except the fields listed in README, section Expected differences)" || echo "SOME OUTPUTS DIFFER: see DIFF lines above"
+[ -n "$SOFT" ] && echo "SOFTWARE ERROR (exit not 0):${SOFT#;}"
+[ -n "$SELF" ] && echo "FAILED SELFTEST:${SELF#;}"
+[ -n "$DIFF" ] && echo "OUTPUT MISMATCH:${DIFF#;}"
+[ $FAIL = 0 ] && echo "ALL OUTPUTS MATCH (except the fields listed in README, section Expected differences)" || echo "REPRODUCTION FAILED: see the lines above"
+exit $FAIL
