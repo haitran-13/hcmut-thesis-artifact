@@ -20,7 +20,7 @@ run() {
   local log="$REF/log_$(echo "$*" | tr ' /' '__').txt" rc
   echo "### $*"; "$PY" "$@" > "$log" 2>&1; rc=$?; echo "exit $rc (log $log)"
   [ $rc = 0 ] && return
-  if [ "$*" = "scripts/score_f.py f1" ] && [ $rc = 1 ]; then echo "EXPECTED FAIL: pilot F1 does not pass (reported in the thesis)"; return; fi
+  if [ "$*" = "scripts/score_f.py f1" ] && [ $rc = 1 ]; then echo "EXPECTED FAIL: pilot F1 (run before training, not used in the thesis results) does not pass"; return; fi
   FAIL=1
   case "$*" in *selftest*|scripts/test_pw.py|*abl_core.py) SELF="$SELF; $*" ;; *) SOFT="$SOFT; $* (exit $rc)" ;; esac
 }

@@ -1,12 +1,15 @@
 {
-  "source": "thesis Table 4.x (Workstation and software, tab:sysconfig) and requirements.txt; the host that ran every Webots block and recorded the [Cam45-Detect] latency samples",
+  "source": "thesis Table 4.2 (Workstation and software, tab:sysconfig) and requirements.txt; the host that ran every Webots block and recorded the [Cam45-Detect] latency samples",
   "cpu": "11th Gen Intel(R) Core(TM) i5-11320H @ 3.20GHz",
   "ram": "32 GB",
   "gpu": "none used, all modules on the CPU",
   "os": "Ubuntu 22.04 LTS",
   "kernel": "6.8.0",
+  "arch": "x86-64",
   "simulator": "Webots R2025a",
   "python": "3.10.12",
   "torch": "2.10.0+cu128, CPU execution, 4 threads",
-  "onnxruntime": "1.23.2, CPUExecutionProvider"
+  "onnxruntime": "1.23.2, CPUExecutionProvider",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3"
 }

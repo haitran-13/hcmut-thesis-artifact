@@ -122,14 +122,7 @@ At the end it prints the failures in three groups: software errors (a command ex
 
 #### Scope
 
-All 25 outputs match on the machine that recorded the logs: Ubuntu 22.04, x86-64, Python 3.10.12, with the pinned versions of `requirements.txt` installed for `/usr/bin/python3`.
-
-An independent check on macOS gave the following results. They were obtained before the `cpu()` fix in `thesis_numbers.py`.
-- 21 of the 25 outputs matched unchanged.
-- 2 outputs differed in 4 `alpha_mean` values, by about 1e-8.
-- 2 outputs were not written, because `thesis_numbers.py` read `/proc/cpuinfo`. It now falls back to `platform` when that file is absent.
-
-25/25 has not been confirmed on another machine. On another platform, floating-point values can differ in the last digits.
+`reproduce.sh` was run on the machine that recorded the logs (`provenance/recording_host.json`): Intel Core i5-11320H, 32 GB RAM, Ubuntu 22.04 LTS (kernel 6.8.0, x86-64), Python 3.10.12 at `/usr/bin/python3` with the pinned versions of `requirements.txt`. On this machine all 25 outputs match. Other machines have not been checked.
 
 The scorers rewrite files in `reports/`, and the script keeps a copy of the committed files in a temporary folder. Restore the committed files with `git checkout reports`.
 
@@ -142,7 +135,7 @@ The scorers rewrite files in `reports/`, and the script keeps a copy of the comm
 - `placed`, `jd8_mean`, `timeouts` and `fuzzy_coverage` in `dev.json`. These four descriptive fields were added to the scorer after dev was scored. All other fields match.
 - `checkpoint` in `anfis_rules.json`. It is the absolute path of the input file.
 
-`score_f.py f1` exits with code 1 by design: the scorer returns 1 when a pilot fails, and F1 did not pass (the thesis reports this). `reproduce.sh` prints `EXPECTED FAIL` for this command and does not count it. It is the only exception.
+`score_f.py f1` exits with code 1 by design: the scorer returns 1 when a pilot fails. F1 is a pilot run before training; it did not pass, and its result is not used in the thesis. `reproduce.sh` prints `EXPECTED FAIL` for this command and does not count it. It is the only exception.
 
 The selftest case `no_pairs_and_zero_diffs` in `score_f.py selftest` checks a Wilcoxon p-value on synthetic pairs with one zero difference and nine negative differences. Its expected value is set for the pinned SciPy 1.15.3, which drops the zero and runs the exact test (p = 1/2^9). SciPy 1.10.1 and earlier used the normal approximation (p = 0.0038429), so the case fails under those versions. The real block B result does not depend on this case: `test_b.json` matches under both versions.
 

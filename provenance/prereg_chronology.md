@@ -1,6 +1,6 @@
 # Preregistration chronology
 
-The preregistration is an internal document written in Vietnamese. It is not published here. It is kept in the private experiment repository as `research_notes/proposal_weak_registration.md`. Each protocol change was added as an appendix and committed before the runs it governs.
+The preregistration is an internal document written in Vietnamese. It is not published here. It is kept in the private experiment repository as `research_notes/proposal_weak_registration.md`. Each protocol change was added as an appendix and committed before the runs it governs. This registration is the last of several iterations kept in the private repository; the earlier iterations were exploratory runs.
 
 The table gives, for each appendix:
 - the commit that added it;
